@@ -256,6 +256,18 @@ void Catalog::saveToFile(const std::string& filename) const {
 
 // LOAD FROM FILE
 void Catalog::loadFromFile(const std::string& filename) {
+    for (Track* t : tracks) delete t;       // clearing before loading
+    tracks.clear();
+
+    for (Album* a : albums) delete a;
+    albums.clear();
+
+    for (Artist* a : artists) delete a;
+    artists.clear();
+
+    for (Playlist* p : playlists) delete p;
+    playlists.clear();
+
     std::ifstream file(filename);
     if (!file.is_open()) {
         std::cout << "No save file found. Starting with empty catalog." << std::endl;
